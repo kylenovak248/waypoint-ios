@@ -11,7 +11,7 @@ places are saved on the phone.
 
 iOS only lets developer tools change the phone's location. Waypoint uses the
 same developer services the Windows version reaches over USB, but reaches
-them on the phone through a loopback VPN (LocalDevVPN). This is the same
+them on the phone through a loopback VPN (Clash Mi with `loopback.yaml`, or LocalDevVPN). This is the same
 method StikDebug uses, built on the open-source
 [idevice](https://github.com/jkcoxson/idevice) library.
 
@@ -23,7 +23,10 @@ method StikDebug uses, built on the open-source
    sign it with your Apple ID. With a free Apple ID, apps must be refreshed
    every 7 days (SideStore can do this on the phone).
 3. **Developer Mode:** Settings › Privacy & Security › Developer Mode › On.
-4. **LocalDevVPN:** install it from the App Store, open it and turn it on.
+4. **Loopback VPN:** install [Clash Mi](https://apps.apple.com/app/clash-mi/id6744321968)
+   from the App Store. In Waypoint, tap **Setup › Import Loopback Profile**,
+   then select `loopback.yaml` in Clash Mi and turn the VPN on. If you still
+   have LocalDevVPN, you can use it instead.
 5. **Pair:** in Waypoint, open **Setup › Pair This iPhone**, then open
    Settings › Privacy & Security › Developer Mode, tap **Pair with
    Waypoint-XXXX**, and type the code Waypoint shows (iOS 27 or later).
@@ -33,7 +36,7 @@ method StikDebug uses, built on the open-source
 
 ## Daily use
 
-Turn on LocalDevVPN, open Waypoint, pick a place, and tap **Set Location**.
+Turn on the loopback VPN, open Waypoint, pick a place, and tap **Set Location**.
 Waypoint keeps running in the background while a location is active (it
 uses background location and silent audio for that). Tap **Restore Real
 Location** when you're done. Restarting the iPhone also restores it.

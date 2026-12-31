@@ -59,7 +59,7 @@ void wp_pairing_free(wp_pairing *pairing);
 
 // ---------------------------------------------------------------------------
 // Session: a tunnel to the iPhone's developer services through the loopback
-// VPN (LocalDevVPN, device address 10.7.0.1 by default).
+// VPN (Clash Mi or LocalDevVPN, device address 10.7.0.1 by default).
 // ---------------------------------------------------------------------------
 
 /// Checks that a pairing file can be read. Returns 0 if valid.

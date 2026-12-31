@@ -18,7 +18,7 @@ struct DeviceError: LocalizedError {
         let lowered = text.lowercased()
         if lowered.contains("could not connect to the iphone") || lowered.contains("connection refused")
             || lowered.contains("socket io failed") || lowered.contains("timed out") {
-            return "Waypoint could not reach this iPhone. Turn on LocalDevVPN, stay on Wi-Fi, and try again."
+            return "Waypoint could not reach this iPhone. Turn on your loopback VPN (Clash Mi), stay on Wi-Fi, and try again."
         }
         if lowered.contains("pairing file") && lowered.contains("read") {
             return "The pairing file is missing or damaged. Pair this iPhone again in Setup."
@@ -59,7 +59,7 @@ final class DeviceService: ObservableObject {
     @Published private(set) var routeProgress: RouteProgress?
     @Published private(set) var routePath: [CLLocationCoordinate2D] = []
 
-    /// Device address on the loopback VPN; LocalDevVPN uses 10.7.0.1.
+    /// Device address on the loopback VPN; loopback.yaml and LocalDevVPN use 10.7.0.1.
     @Published var deviceIP: String = UserDefaults.standard.string(forKey: "deviceIP") ?? "10.7.0.1" {
         didSet { UserDefaults.standard.set(deviceIP, forKey: "deviceIP") }
     }

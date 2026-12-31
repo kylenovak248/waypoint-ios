@@ -7,8 +7,10 @@ struct SetupView: View {
     @EnvironmentObject private var router: Router
     @State private var importing = false
     @State private var confirmForget = false
+    @Environment(\.openURL) private var openURL
 
-    private static let vpnURL = URL(string: "https://apps.apple.com/app/localdevvpn/id6755608044")!
+    private static let vpnURL = URL(string: "https://apps.apple.com/app/clash-mi/id6744321968")!
+    private static let profileURL = URL(string: "clashmi://install-config?url=https%3A%2F%2Fraw.githubusercontent.com%2Fkylenovak248%2Fwaypoint-ios%2Fmain%2Floopback.yaml&name=loopback.yaml")!
 
     var body: some View {
         NavigationStack {
@@ -18,9 +20,14 @@ struct SetupView: View {
                 Section {
                     StepRow(number: 1, title: "Turn on Developer Mode",
                             detail: "Settings › Privacy & Security › Developer Mode. The iPhone restarts once.")
-                    StepRow(number: 2, title: "Install and turn on LocalDevVPN",
-                            detail: "It lets Waypoint talk to this iPhone's developer services. It does not send your traffic anywhere.")
-                    Link(destination: Self.vpnURL) { Label("Get LocalDevVPN", systemImage: "arrow.down.app") }
+                    StepRow(number: 2, title: "Set up a loopback VPN",
+                            detail: "Install Clash Mi, import the profile, then turn it on. It lets Waypoint talk to this iPhone's developer services. LocalDevVPN also works if you still have it.")
+                    Link(destination: Self.vpnURL) { Label("Get Clash Mi", systemImage: "arrow.down.app") }
+                    Button {
+                        openURL(Self.profileURL) { accepted in
+                            if !accepted { router.toast("Install Clash Mi first.", error: true) }
+                        }
+                    } label: { Label("Import Loopback Profile", systemImage: "square.and.arrow.down") }
                 } header: { Text("Before you start") }
 
                 pairingSection
